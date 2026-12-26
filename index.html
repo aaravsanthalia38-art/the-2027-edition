@@ -130,13 +130,15 @@ figure{transition:transform .5s,box-shadow .5s}figure:hover{transform:translateY
 .memo,#ow,#paper{border-radius:6px}
 #songs:after,#wish:after,#final:after,#wrapped:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#ffe9a3 1px,#0000 2.5px) 0 0/137px 173px,radial-gradient(circle,#fff 1px,#0000 2px) 60px 90px/199px 151px;opacity:.28;animation:twinkle 3s ease-in-out infinite alternate}
 @keyframes twinkle{to{opacity:.07}}
+.friend{grid-column:1/-1;justify-self:center;max-width:32rem;margin:28px auto;padding:16px 4px;border-block:1px solid #D4AF37;font:italic 1.15rem/1.6 "Bodoni Moda",Georgia,serif;text-align:center}
+#cover .friend{color:#FAF5EE}#cover h2:after{display:none}
 </style></head><body>
 <div id="intro"><p></p><p></p>
 <div class="env"><i class="card">2027</i><i class="front"></i><i class="flap"></i><span class="seal">’27</span></div>
 <button class="btn" id="enter">Open your 2027 Edition</button></div>
 <div id="bar"></div>
 <nav aria-label="Chapters"><a href="#cover">Cover</a><a href="#museum">Museum</a><a href="#wrapped">Wrapped</a><a href="#note">Letter</a><a href="#songs">Songs</a><a href="#open">Open when</a><a href="#smiles">365</a><a href="#wish">Wish</a><a href="#capsule">Time capsule</a><a href="#final">New Year</a><button id="music" aria-pressed="false">Music off</button></nav>
-<section id="cover"><div class="mag"><img id="coverImg" alt="Cover portrait in a New Year headband with gold balloons"><h1>THE 2027 EDITION</h1><p class="dt">January 2027<br><span data-c="herName"></span></p><h2 id="main"></h2><ul id="heads"></ul></div></section>
+<section id="cover"><div class="mag"><img id="coverImg" alt="Cover portrait in a New Year headband with gold balloons"><h1>THE 2027 EDITION</h1><p class="dt">January 2027<br><span data-c="herName"></span></p><h2 id="main"></h2><ul id="heads"></ul></div><p class="friend">From one friend to another. No hidden meanings, no expectations and nothing you have to reply to. Just a thank you for being a good friend.</p></section>
 <section id="museum"><div class="wrap"><h2>The Memory Museum</h2><div class="tabs" role="tablist"></div><div id="room"></div></div></section>
 <section id="wrapped"><h2>Her year, according to the data.</h2><p>Extremely unscientific. Zero data was collected.</p><br><div id="story" tabindex="0" aria-live="polite"></div><div class="ctl"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next card</button></div></section>
 <section id="note"><h2>A letter, in my own words.</h2><img id="paper" alt="Aarav’s handwritten New Year letter to Ridhima"></section>
@@ -148,7 +150,7 @@ figure{transition:transform .5s,box-shadow .5s}figure:hover{transform:translateY
 <h3 id="stitle" aria-live="polite"></h3><p id="snote"></p>
 <input id="seek" type="range" min="0" max="100" value="0" step=".1" aria-label="Song position"><p id="time">0:00</p>
 <div class="pc"><button id="pv">Previous</button><button id="pp">Play</button><button id="nx">Next</button></div>
-<ol id="tracks"></ol><p><small>Backup player:</small></p><audio id="au" controls preload="auto" style="width:min(420px,100%)"></audio><p><small>Version 6</small></p></section>
+<ol id="tracks"></ol><audio id="au" preload="auto"></audio></section>
 <section id="open"><h2>Open when…</h2><p>No need to read them all today. They’ll wait.</p><div id="envs"></div><article id="ow" aria-live="polite" hidden></article></section>
 <section id="smiles"><div class="wrap"><h2>365 little reasons to smile.</h2><p>Tap a number. All <span id="n"></span> are waiting for you, one for each day of 2027. Gold numbers are festivals.</p><br><div id="msg" aria-live="polite">Pick any number.</div><div id="grid"></div><div class="ctl"><button class="btn" id="rand">Surprise me</button></div></div></section>
 <section id="capsule"><h2>A little message from the past.</h2><p>Meant for 31 December 2027. Peeking early is between you and your conscience.</p><form id="lock" autocomplete="off"><p>This capsule is locked. One answer opens it.</p>
@@ -158,7 +160,7 @@ figure{transition:transform .5s,box-shadow .5s}figure:hover{transform:translateY
 <button id="ticket"><small>ADMIT ONE</small><b>Ridhima</b><span>A New Year wish · tap to tear</span></button>
 <div id="screen" hidden><div id="leader" aria-live="assertive"></div><video id="wv" controls playsinline preload="auto"></video></div>
 <p id="after" hidden>Happy New Year, Ridhima. ✨</p></section>
-<section id="final"><h2>And now, the next chapter begins.</h2><h3>Happy New Year 2027!</h3><figure><img id="finalImg" alt="Smiling in a purple flower-print shirt on a sunny day"></figure><p class="note" data-c="finalMessage"></p><p>From <span data-c="myName"></span></p><div class="ctl"><button class="btn" id="revisit">Revisit the memories</button><button class="btn" id="replay">Replay from the start</button></div></section>
+<section id="final"><h2>And now, the next chapter begins.</h2><h3>Happy New Year 2027!</h3><figure><img id="finalImg" alt="Smiling in a purple flower-print shirt on a sunny day"></figure><p class="friend">From one friend to another. No hidden meanings, no expectations and nothing you have to reply to. Just a thank you for being a good friend.</p><p class="note" data-c="finalMessage"></p><p>From <span data-c="myName"></span></p><div class="ctl"><button class="btn" id="revisit">Revisit the memories</button><button class="btn" id="replay">Replay from the start</button></div></section>
 <button id="top" aria-label="Back to top">↑</button>
 <dialog><img alt=""><p></p><button data-s="-1">Previous</button><button data-s="0">Close</button><button data-s="1">Next</button></dialog>
 <script>
@@ -722,7 +724,7 @@ au.onerror=()=>{$('#snote').textContent='This browser could not play the song. P
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function load(i,go){trk=(i+6)%6;const[t,n,p]=SONGS[trk];au.src=blob(trk);$('#art').src=P[p];$('#stitle').textContent=t;$('#snote').textContent=n;$('#seek').value=0;$('#time').textContent='0:00';$$('#tracks button').forEach((b,k)=>b.classList.toggle('on',k===trk));if(go)play()}
 function play(){const m=$('#music');if(m.getAttribute('aria-pressed')==='true')m.click();
-$('#snote').textContent='Starting…';au.play().then(()=>{$('#snote').textContent=SONGS[trk][1]}).catch(e=>{$('#snote').textContent='Could not play ('+e.name+'). Try the backup player below.'})}
+$('#snote').textContent='Starting…';au.play().then(()=>{$('#snote').textContent=SONGS[trk][1]}).catch(e=>{$('#snote').textContent='Could not play ('+e.name+'). Please tap Play again.'})}
 function draw(){const c=$('#viz'),g=c.getContext('2d'),d=new Uint8Array(64);if(!au.paused&&!still)for(let i=0;i<40;i++)d[i]=60+150*Math.abs(Math.sin(au.currentTime*5+i*.7)*Math.sin(au.currentTime*2.3+i*.23));g.clearRect(0,0,640,120);for(let i=0;i<40;i++){const h=4+d[i]/255*108;g.fillStyle=i%2?'#E6E6FA':'#D4AF37';g.fillRect(i*16+3,(120-h)/2,8,h)}if(!au.paused)requestAnimationFrame(draw)}
 function fly(){if(still)return;const e=document.createElement('span');e.className='fly';e.textContent=['♪','♫','♡','✦'][Math.random()*4|0];const d=$('#deck');e.style.cssText=`left:${d.offsetLeft+Math.random()*d.offsetWidth}px;top:${d.offsetTop+d.offsetHeight/2}px;--x:${Math.random()*160-80}px`;sec.append(e);e.onanimationend=()=>e.remove()}
 au.onplay=()=>{sec.classList.add('playing');$('#pp').textContent='Pause';draw();clearInterval(fx);fx=setInterval(fly,450)};
